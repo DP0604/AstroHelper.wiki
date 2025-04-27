@@ -23,6 +23,12 @@ With that you have loaded all the Messier, NGC and IC objects with all the neces
 
 ### Most important functions
 
-```PlotBestObjects```: This function will conduct a filter process. It will run the function ```FinalBest``` which filters the data and sorts it from best to worst.
+```PlotBestObjects```: This function will conduct a filter process. It will run the function ```Final_Best``` which filters the data and sorts it from best to worst. After that it will plot the trajectories for the best objects on a sky map with start and end time being the nautical dusk an dawn respectively (```PathViewer```). It also plots the azimuth and altitude of the object over time and it's size in the FOV. In this plot the surface brightness and the ratio of the FOV is displayed as well (```AdvancedViewer```).
+
+```Final_Best```: This function filters the list of objects with SIMBAD data for morphological type, it calculates the surface brightness, ratio, filters for minimal zenith distance, time over altitude and sorts from best to worst.
+
+```PathViewer```: This function takes in the objects and calculates the trajectories over the night. It then plots the trajectories of the ```k``` best objects on a map of the sky. The paths of the top 5 (default value) are coloured the rest is in black and white. The gradient is from nautical dusk to dawn.
+
+```AdvancedViewer```: This function takes in the objects and plots their azimuth and altitude during the night. It also plots their ratio of the FOV and the actual size. The surface brightness is written out as well as shown with the saturation of the object in the FOV.
 
 ### Other functions
