@@ -23,9 +23,36 @@ With that you have loaded all the Messier, NGC and IC objects with all the neces
 
 ### Most important functions
 
+#### ````TelescopeData()````
+````Python
+    """
+    This function takes your telescope data and saves it as a global variable. To omit using this function you can just declare the following variables:
+    ```
+    fl = 750
+    Ps = 4.30
+    x_ax = 5184
+    y_ax = 3456
+    ```
+    with the variables corresponding to those needed for the function. The values provided here are the standard values
+    
+    Parameters
+    ----------
+    FocalLength : float, optional
+        Focal Length of the telescope, by default 750
+    PixelSize : int, optional
+        pixel size of your sensor in μm, by default 4.30
+    x_Pixels : int, optional
+        number of pixels in your camera on the length, by default 5184
+    y_Pixels : int, optional
+        number of pixels in your camera on the width, by default 3456
+    """
+````
+This function sets the given Telescope-Parameters as global variables for further use.
+
 #### ```Final_Best()```
 
 ```Python
+    """
     Parameters
     ----------
     objects : np.ndarray
@@ -67,11 +94,13 @@ With that you have loaded all the Messier, NGC and IC objects with all the neces
     -------
     np.ndarray
         filtered object array
+    """
 ```
  This function filters the list of objects with SIMBAD data for morphological type, it calculates the surface brightness, ratio, filters for minimal zenith distance, time over altitude and sorts from best to `
 
 #### ```AdvancedViewer()```
 ```Python
+    """
     Parameters
     ----------
     data : np.ndarray
@@ -90,11 +119,13 @@ With that you have loaded all the Messier, NGC and IC objects with all the neces
         no. of objects being plotted, by default 10
     Altitude_Reference : float,
         Reference at an definable altitude, by default 30
+    """
 ```
 This function takes in the objects and plots their azimuth and altitude during the night. It also plots their ratio of the FOV and the actual size. The surface brightness is written out as well as shown with the saturation of the object in the FOV.
 
 #### ```PathViewer()```
 ````Python
+    """
     Parameters
     ----------
     data : np.ndarray
@@ -113,14 +144,71 @@ This function takes in the objects and plots their azimuth and altitude during t
         number of objects to be plotted, by default 10
     colored : int
         top `n` objects to be coloured, must be <= `k`, by default 5
+    """
 ````
 This function takes in the objects and calculates the trajectories over the night. It then plots the trajectories of the ```k``` best objects on a map of the sky. The paths of the top 5 (default value) are coloured the rest is in black and white. The gradient is from nautical dusk to dawn.
 
 #### ````PlotBestObjects()````
+````Python
+    """
+    Parameters
+    ----------
+    objects : np.ndarray
+        array of objects
+    obs_date : str
+        date of your observation in format `"YYYY-MM-DD"`
+    timezone : str 
+        your timezotestfunctions ne in format `"Europe/Berlin"`
+    Lon : float, optional
+        Longitude of observation point, by default 10.88846 (Dr. Remeis Observatory)
+    Lat : float, optional
+        Latitude of observation point, by default 49.88474 (Dr. Remeis Observatory)
+    ele : float, optional
+        elevation of observation point, by default 282 (Dr. Remeis Observatory)
+    min_frac : float, optional
+        minimum fraction of the object above the horizon, by default 0.08
+    max_frac : float, optional
+        maximum fraction of the object above the horizon, by default 1, if set to 0 there will be no maximum size for Objects
+    Altitude_Threshold : float, optional
+        Minimum altitude the object must rise above, by default 30
+    Time_Threshold : float, optional
+        Minimum time the object must be above `Altitude_Threshold`, by default 120
+    Only_Galaxies : bool, optional
+        If True, only galaxies are considered, by default 0
+    k : int, optional
+        number of objects to be plotted, by default 10
+    Galaxies : bool, optional
+        Filter for galaxies, by default 0
+    Nebulae : bool, optional
+        Filter for nebulae, by default 0
+    Supernovae_remnants : bool, optional
+        Filter for supernova remnants, by default 0
+    Clusters : bool, optional
+        Filter for clusters, by default 0
+    Stars : bool, optional
+        Filter for stars, by default 0
+    All : bool, optional
+        Filter for all types, by default 0
+    colored : int, optional
+        top `n` objects to be coloured, must be <= `k`, by default 5
+    Altitude_Reference : float, optional
+        Reference at an definable altitude, by default 30
+    Remove_NaN : bool, optional
+        If True, NaN values for size information are removed, by default 1
+    """
+````
+This function will conduct a filter process. It will run the function ```Final_Best``` which filters the data and sorts it from best to worst. After that it will plot the trajectories for the best objects on a sky map with start and end time being the nautical dusk an dawn respectively (```PathViewer```). It also plots the azimuth and altitude of the object over time and it's size in the FOV. In this plot the surface brightness and the ratio of the FOV is displayed as well (```AdvancedViewer```).
 
-```PlotBestObjects```: This function will conduct a filter process. It will run the function ```Final_Best``` which filters the data and sorts it from best to worst. After that it will plot the trajectories for the best objects on a sky map with start and end time being the nautical dusk an dawn respectively (```PathViewer```). It also plots the azimuth and altitude of the object over time and it's size in the FOV. In this plot the surface brightness and the ratio of the FOV is displayed as well (```AdvancedViewer```).
-
-
+#### ````TimeViewer()````
+```Python
+    """
+    Parameters
+    ----------
+    objects_name: str, Name of the object to be observed in form of `"M101"`. Watch out for spelling and capital letters, else it may fail.
+    timezone: str, optional
+        your timezone in format `"Europe/Berlin"`, by default "Europe/Berlin"  
+    """
+```
 
 
 
