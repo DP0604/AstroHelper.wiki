@@ -23,14 +23,9 @@ With that you have loaded all the Messier, NGC and IC objects with all the neces
 
 ### Most important functions
 
-#### Final_Best()
+#### ```Final_Best()```
 
-````Python
-
-def Final_Best(objects: np.ndarray, obs_date: str, timezone, Lon: float = 10.88846, Lat: float = 49.88474, ele: float = 282, min_frac: float = 0.08, max_frac: float = 1, Altitude_Threshold: float = 30, Time_Threshold: float = 120, Galaxies: bool = 0, Nebulae: bool = 0,Supernovae_remnants: bool = 0, Clusters: bool = 0, Stars: bool = 0, All: bool = 0, Remove_NaN: bool = 1):
-    """
-    This function takes in an array of objects with SIMBAD data, filters for morphological type, calculates surface brightness, ratio, filters for minimal zenith distance, time over altitude and sorts from best to worst.
-
+```Python
     Parameters
     ----------
     objects : np.ndarray
@@ -72,28 +67,62 @@ def Final_Best(objects: np.ndarray, obs_date: str, timezone, Lon: float = 10.888
     -------
     np.ndarray
         filtered object array
-    """  
-    objects_filtered = Type_filter(objects, Galaxies = Galaxies, Nebulae = Nebulae, Supernovae_remnants = Supernovae_remnants, Clusters = Clusters, Stars = Stars, All = All)
-    objects_filtered = Surface_Brightness(objects_filtered)
-    objects_filtered = ratio(objects_filtered, min_frac, max_frac, Remove_NaN)
-    objects_filtered = min_zenith_filter(objects_filtered,Lat, 40)
-    objects_filtered = time_over_x_filter(objects_filtered, obs_date, timezone, Lon, Lat, ele, Altitude_Threshold, Time_Threshold)
-    if objects_filtered is None:
-        print("No night time")
-        return None
-    else:
-        objects_filtered = time_over_x(objects_filtered, obs_date, timezone, Lon, Lat, ele, Altitude_Threshold)
-        objects_filtered = np.array(sorted(objects_filtered, key=lambda x: ( float(x[-1]), float(x[4])), reverse = True),dtype = object)
-        return objects_filtered
 ```
+ This function filters the list of objects with SIMBAD data for morphological type, it calculates the surface brightness, ratio, filters for minimal zenith distance, time over altitude and sorts from best to `
+
+#### ```AdvancedViewer()```
+```Python
+    Parameters
+    ----------
+    data : np.ndarray
+        objects being plotted
+    obs_date : str
+        date of your observation in format `"YYYY-MM-DD"`
+    timezone : str
+        your timezone in format `"Europe/Berlin"`
+    Lon : float, optional
+        Longitude of observation point, by default 10.88846 (Dr. Remeis Observatory)
+    Lat : float, optional
+        Latitude of observation point, by default 49.88474 (Dr. Remeis Observatory)
+    ele : float, optional
+        elevation of observation point, by default 282 (Dr. Remeis Observatory)
+    k : int
+        no. of objects being plotted, by default 10
+    Altitude_Reference : float,
+        Reference at an definable altitude, by default 30
+```
+This function takes in the objects and plots their azimuth and altitude during the night. It also plots their ratio of the FOV and the actual size. The surface brightness is written out as well as shown with the saturation of the object in the FOV.
+
+#### ```PathViewer()```
+````Python
+    Parameters
+    ----------
+    data : np.ndarray
+        array of objects
+    obs_date : str
+        date of your observation in format `"YYYY-MM-DD"`
+    timezone : str
+        your timezone in format `"Europe/Berlin"`
+    Lon : float, optional
+        Longitude of observation point, by default 10.88846 (Dr. Remeis Observatory)
+    Lat : float, optional
+        Latitude of observation point, by default 49.88474 (Dr. Remeis Observatory)
+    ele : float, optional
+        elevation of observation point, by default 282 (Dr. Remeis Observatory)
+    k : int
+        number of objects to be plotted, by default 10
+    colored : int
+        top `n` objects to be coloured, must be <= `k`, by default 5
+````
+This function takes in the objects and calculates the trajectories over the night. It then plots the trajectories of the ```k``` best objects on a map of the sky. The paths of the top 5 (default value) are coloured the rest is in black and white. The gradient is from nautical dusk to dawn.
+
+#### ````PlotBestObjects()````
 
 ```PlotBestObjects```: This function will conduct a filter process. It will run the function ```Final_Best``` which filters the data and sorts it from best to worst. After that it will plot the trajectories for the best objects on a sky map with start and end time being the nautical dusk an dawn respectively (```PathViewer```). It also plots the azimuth and altitude of the object over time and it's size in the FOV. In this plot the surface brightness and the ratio of the FOV is displayed as well (```AdvancedViewer```).
 
-```Final_Best```: This function filters the list of objects with SIMBAD data for morphological type, it calculates the surface brightness, ratio, filters for minimal zenith distance, time over altitude and sorts from best to worst.
 
-```PathViewer```: This function takes in the objects and calculates the trajectories over the night. It then plots the trajectories of the ```k``` best objects on a map of the sky. The paths of the top 5 (default value) are coloured the rest is in black and white. The gradient is from nautical dusk to dawn.
 
-```AdvancedViewer```: This function takes in the objects and plots their azimuth and altitude during the night. It also plots their ratio of the FOV and the actual size. The surface brightness is written out as well as shown with the saturation of the object in the FOV.
+
 
 ### Other functions
 
