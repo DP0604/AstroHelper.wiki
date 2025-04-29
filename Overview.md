@@ -209,7 +209,7 @@ This function will conduct a filter process. It will run the function ```Final_B
         your timezone in format `"Europe/Berlin"`, by default "Europe/Berlin"  
     """
 ```
-
+This function plots the maximal altitude and the time of it with respect to the day of the year. The flat lines of the maximal time are data points beyond the 18:00 and 06:00 border.
 
 
 ### Other functions
