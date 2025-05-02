@@ -234,12 +234,25 @@ This function will conduct a filter process. It will run the function ```Final_B
 
 #### ````TimeViewer()````
 ```Python
-    """
+       """
+    This function plots the maximal altitude and the time of it with respect to the day of the year. The flat lines of the maximal time are data points beyond the 18:00 and 06:00 border.
+
     Parameters
     ----------
-    objects_name: str, Name of the object to be observed in form of `"M101"`. Watch out for spelling and capital letters, else it may fail.
-    timezone: str, optional
-        your timezone in format `"Europe/Berlin"`, by default "Europe/Berlin"  
+    object_name : str
+        Name of the object to be observed in form of `"M101"`. Watch out for spelling and capital letters, else it may fail.
+    timezone : str, optional
+        your timezone in format `"Europe/Berlin"`, by default "Europe/Berlin"
+    AbsoluteTime : bool, optional
+        if True gives amount of time abov 30° in minutes, if False gives it in percentage, by default 1
+    Lon : float, optional
+        Longitude of observation point, by default 10.88846 (Dr. Remeis Observatory)
+    Lat : float, optional
+        Latitude of observation point, by default 49.88474 (Dr. Remeis Observatory)
+    ele : float, optional
+        elevation of observation point, by default 282 (Dr. Remeis Observatory)
+    Altitude_Threshold : float, optional
+        Minimum altitude the object must rise above, by default 30
     """
 ```
 This function plots the maximal altitude and the time of it with respect to the day of the year. The flat lines of the maximal time are data points beyond the 18:00 and 06:00 border.
